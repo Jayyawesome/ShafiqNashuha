@@ -1,31 +1,7 @@
 revoke all on table public.rsvp_submissions from anon, authenticated;
 
-grant insert (name, attendance, pax, phone, wish, source)
-  on public.rsvp_submissions to anon, authenticated;
-
-grant select (created_at, name, attendance, pax, wish, source)
-  on public.rsvp_submissions to anon, authenticated;
-
 drop policy if exists rsvp_public_insert on public.rsvp_submissions;
-create policy rsvp_public_insert
-  on public.rsvp_submissions
-  for insert
-  to anon, authenticated
-  with check (
-    char_length(name) between 1 and 80
-    and attendance in ('Hadir', 'Tidak Hadir', 'Mungkin')
-    and pax between 1 and 10
-    and char_length(phone) <= 30
-    and char_length(wish) <= 240
-    and source = 'Supabase RSVP API'
-  );
-
 drop policy if exists rsvp_public_read on public.rsvp_submissions;
-create policy rsvp_public_read
-  on public.rsvp_submissions
-  for select
-  to anon, authenticated
-  using (true);
 
 drop function if exists public.submit_rsvp(text, text, integer, text, text);
 
@@ -38,10 +14,35 @@ create function public.submit_rsvp(
 )
 returns void
 language plpgsql
-security invoker
+security definer
 set search_path = ''
 as $$
+declare
+  v_name text := btrim(coalesce(p_name, ''));
+  v_attendance text := btrim(coalesce(p_attendance, ''));
+  v_phone text := btrim(coalesce(p_phone, ''));
+  v_wish text := btrim(coalesce(p_wish, ''));
 begin
+  if char_length(v_name) < 1 or char_length(v_name) > 80 then
+    raise exception 'Nama mesti antara 1 hingga 80 aksara.' using errcode = '22023';
+  end if;
+
+  if v_attendance not in ('Hadir', 'Tidak Hadir', 'Mungkin') then
+    raise exception 'Pilihan kehadiran tidak sah.' using errcode = '22023';
+  end if;
+
+  if p_pax is null or p_pax < 1 or p_pax > 10 then
+    raise exception 'Jumlah pax mesti antara 1 hingga 10.' using errcode = '22023';
+  end if;
+
+  if char_length(v_phone) > 30 then
+    raise exception 'No telefon mesti 30 aksara atau kurang.' using errcode = '22023';
+  end if;
+
+  if char_length(v_wish) > 240 then
+    raise exception 'Ucapan mesti 240 aksara atau kurang.' using errcode = '22023';
+  end if;
+
   insert into public.rsvp_submissions (
     name,
     attendance,
@@ -51,11 +52,11 @@ begin
     source
   )
   values (
-    btrim(p_name),
-    btrim(p_attendance),
+    v_name,
+    v_attendance,
     p_pax,
-    btrim(coalesce(p_phone, '')),
-    btrim(coalesce(p_wish, '')),
+    v_phone,
+    v_wish,
     'Supabase RSVP API'
   );
 end;
@@ -72,7 +73,7 @@ returns table (
 )
 language sql
 stable
-security invoker
+security definer
 set search_path = ''
 as $$
   select

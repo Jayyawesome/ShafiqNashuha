@@ -143,25 +143,43 @@ function malaysiaPhoneLinks(phone: string) {
 }
 
 function calendarDetails() {
+  const timeZone = "Asia/Kuala_Lumpur";
   const date = eventDetails.dateISO.replaceAll("-", "");
   const start = eventDetails.startTime.replace(":", "") + "00";
   const end = eventDetails.endTime.replace(":", "") + "00";
   const location = `${eventDetails.venueName}, ${eventDetails.venueAddress}`;
+  const description = "Jemputan perkahwinan Fatin Nashuha Binti Jeffri dan Mohamad Shafiq Bin Mohd Shakri.";
   const google = new URL("https://calendar.google.com/calendar/render");
   google.searchParams.set("action", "TEMPLATE");
   google.searchParams.set("text", eventDetails.title);
   google.searchParams.set("dates", `${date}T${start}/${date}T${end}`);
+  google.searchParams.set("ctz", timeZone);
   google.searchParams.set("location", location);
-  google.searchParams.set("details", "Jemputan perkahwinan Fatin Nashuha Binti Jeffri dan Mohamad Shafiq Bin Mohd Shakri.");
+  google.searchParams.set("details", description);
+
+  const formatUtcStamp = (time: string) =>
+    new Date(`${eventDetails.dateISO}T${time}:00+08:00`)
+      .toISOString()
+      .replace(/[-:]/g, "")
+      .replace(/\.\d{3}Z$/, "Z");
+
+  const escapeIcsText = (value: string) =>
+    value.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
   
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
+    "PRODID:-//Nashuha Shafiq Invitation//RSVP Calendar//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `DTSTART:${date}T${start}`,
-    `DTEND:${date}T${end}`,
-    `SUMMARY:${eventDetails.title}`,
-    `LOCATION:${location}`,
+    "UID:nashuha-shafiq-20260822@jemputan",
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z")}`,
+    `DTSTART:${formatUtcStamp(eventDetails.startTime)}`,
+    `DTEND:${formatUtcStamp(eventDetails.endTime)}`,
+    `SUMMARY:${escapeIcsText(eventDetails.title)}`,
+    `LOCATION:${escapeIcsText(location)}`,
+    `DESCRIPTION:${escapeIcsText(description)}`,
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");
@@ -1177,8 +1195,9 @@ function SheetContent({
       <div className="space-y-4 overflow-y-auto max-h-[60vh] pr-1">
         <form onSubmit={submitRsvp} className="grid grid-cols-2 gap-3">
           <div className="col-span-2">
-            <label className="block text-[11px] font-bold uppercase tracking-wider mb-1 text-gray-500">Nama</label>
+            <label htmlFor="rsvp-name" className="block text-[11px] font-bold uppercase tracking-wider mb-1 text-gray-500">Nama</label>
             <input
+              id="rsvp-name"
               required
               name="name"
               value={rsvpForm.name}
@@ -1189,8 +1208,9 @@ function SheetContent({
             />
           </div>
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider mb-1 text-gray-500">Kehadiran</label>
+            <label htmlFor="rsvp-attendance" className="block text-[11px] font-bold uppercase tracking-wider mb-1 text-gray-500">Kehadiran</label>
             <select
+              id="rsvp-attendance"
               name="attendance"
               value={rsvpForm.attendance}
               className="w-full px-3 py-2 rounded-xl border text-sm focus:outline-none bg-white"
@@ -1202,8 +1222,9 @@ function SheetContent({
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider mb-1 text-gray-500">Jumlah pax</label>
+            <label htmlFor="rsvp-pax" className="block text-[11px] font-bold uppercase tracking-wider mb-1 text-gray-500">Jumlah pax</label>
             <input
+              id="rsvp-pax"
               name="pax"
               type="number"
               min={1}
@@ -1214,8 +1235,9 @@ function SheetContent({
             />
           </div>
           <div className="col-span-2">
-            <label className="block text-[11px] font-bold uppercase tracking-wider mb-1 text-gray-500">No telefon</label>
+            <label htmlFor="rsvp-phone" className="block text-[11px] font-bold uppercase tracking-wider mb-1 text-gray-500">No telefon</label>
             <input
+              id="rsvp-phone"
               name="phone"
               type="tel"
               value={rsvpForm.phone}
@@ -1226,8 +1248,9 @@ function SheetContent({
             />
           </div>
           <div className="col-span-2">
-            <label className="block text-[11px] font-bold uppercase tracking-wider mb-1 text-gray-500">Ucapan</label>
+            <label htmlFor="rsvp-wish" className="block text-[11px] font-bold uppercase tracking-wider mb-1 text-gray-500">Ucapan</label>
             <textarea
+              id="rsvp-wish"
               name="wish"
               value={rsvpForm.wish}
               maxLength={240}
@@ -1670,7 +1693,9 @@ export default function App() {
                         </h2>
                       </div>
                       <button
+                        type="button"
                         onClick={closeSheet}
+                        aria-label="Tutup panel"
                         className="w-8 h-8 rounded-full border border-gray-100 flex items-center justify-center bg-gray-50 hover:bg-gray-100 transition"
                       >
                         <X className="w-4 h-4 text-gray-500" />
