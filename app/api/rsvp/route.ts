@@ -85,7 +85,7 @@ async function callSupabaseRpc<T>(functionName: string, parameters: Record<strin
 async function listPublicSubmissions(): Promise<Submission[]> {
   const rows = await callSupabaseRpc<PublicSubmissionRow[]>("list_public_rsvps_for_event", {
     p_event_key: rsvpEventKey,
-    p_limit: 20,
+    p_limit: 200,
   });
   return rows.map((row) => ({
     timestamp: row.created_at,

@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { PersistentAudioPlayer } from "../components/PersistentAudioPlayer";
 import type { AudioControllerHandle, AudioPlaybackState, AudioProgress } from "../components/PersistentAudioPlayer";
-import { attendanceOptions, seedWishes } from "../lib/rsvp";
+import { attendanceOptions } from "../lib/rsvp";
 import type { AttendanceStatus, RsvpSubmission } from "../lib/rsvp";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -1092,6 +1092,62 @@ function DoaSection() {
   );
 }
 
+function WishesSection({ wishes }: { wishes: RsvpSubmission[] }) {
+  const guestWishes = wishes.filter((submission) => submission.wish.trim().length > 0);
+
+  return (
+    <motion.section
+      className="main-wishes-section"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.7 }}
+      aria-labelledby="main-wishes-title"
+    >
+      <div className="main-wishes-header">
+        <div>
+          <p className="main-wishes-kicker font-montserrat">Ucapan Tetamu</p>
+          <h2 id="main-wishes-title" className="main-wishes-title font-playfair">
+            Doa <AestheticAmpersand /> Ucapan
+          </h2>
+        </div>
+        {guestWishes.length > 0 && (
+          <span className="main-wishes-count font-montserrat">
+            {guestWishes.length} ucapan
+          </span>
+        )}
+      </div>
+
+      <div
+        className="main-wishes-scroll"
+        role="region"
+        aria-label="Senarai ucapan tetamu"
+        tabIndex={guestWishes.length > 0 ? 0 : undefined}
+      >
+        {guestWishes.length > 0 ? (
+          guestWishes.map((submission) => (
+            <article
+              key={`${submission.timestamp}-${submission.name}`}
+              className="main-wish-item"
+            >
+              <p className="main-wish-quote font-playfair">
+                &ldquo;{submission.wish}&rdquo;
+              </p>
+              <p className="main-wish-name font-montserrat">
+                {submission.name}
+              </p>
+            </article>
+          ))
+        ) : (
+          <p className="main-wishes-empty font-playfair">
+            Jadilah yang pertama menitipkan ucapan buat pengantin.
+          </p>
+        )}
+      </div>
+    </motion.section>
+  );
+}
+
 // ─── Sheet Content Components ─────────────────────────────────────────────────
 function SheetContent({
   active,
@@ -1464,7 +1520,7 @@ export default function App() {
   const [active, setActive] = useState<DockPanel | null>(null);
   const [musicState, setMusicState] = useState<AudioPlaybackState>("loading");
   const [musicProgress, setMusicProgress] = useState<AudioProgress>({ currentTime: 0, duration: 0, buffered: 0 });
-  const [wishes, setWishes] = useState<RsvpSubmission[]>(seedWishes);
+  const [wishes, setWishes] = useState<RsvpSubmission[]>([]);
   const [rsvpForm, setRsvpForm] = useState<RsvpFormState>(initialForm);
   const [rsvpStatus, setRsvpStatus] = useState("");
   const [rsvpStatusIsError, setRsvpStatusIsError] = useState(false);
@@ -1508,7 +1564,7 @@ export default function App() {
     setIsSubmitting(true);
     try {
       const result = await postRsvpSubmission(rsvpForm);
-      setWishes(result.submissions.slice(0, 20));
+      setWishes(result.submissions);
       setRsvpForm(initialForm);
       setRsvpStatus("Terima kasih. RSVP anda telah disimpan dengan selamat.");
     } catch (error) {
@@ -1521,8 +1577,8 @@ export default function App() {
 
   useEffect(() => {
     fetchRsvpSubmissions()
-      .then((result) => setWishes(result.submissions.slice(0, 20)))
-      .catch(() => setWishes(seedWishes));
+      .then((result) => setWishes(result.submissions))
+      .catch(() => setWishes([]));
   }, []);
 
   return (
@@ -1612,6 +1668,8 @@ export default function App() {
                     <Heart className="w-4 h-4" fill="currentColor" />
                   </div>
                 ))}
+
+                <WishesSection wishes={wishes} />
 
                 <div className="closing-composition relative z-10 mx-auto mb-14 flex w-full max-w-sm flex-col items-center text-center">
                   <motion.p

@@ -1700,6 +1700,127 @@
   line-height: 1.62 !important;
 }
 
+.main-wishes-section {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 24rem);
+  margin: 0 auto 2.25rem;
+  padding: 1.15rem 1rem 1rem;
+  border: 1px solid rgba(184, 137, 74, 0.3);
+  border-radius: 0.5rem;
+  background: rgba(251, 249, 243, 0.9);
+  box-shadow:
+    0 18px 40px rgba(47, 58, 40, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  text-align: left;
+}
+
+.main-wishes-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.15rem 0.8rem;
+  border-bottom: 1px solid rgba(184, 137, 74, 0.22);
+}
+
+.main-wishes-kicker {
+  margin: 0 0 0.2rem;
+  color: var(--maroon);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.main-wishes-title {
+  margin: 0;
+  color: var(--maroon-ink);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.main-wishes-count {
+  flex: none;
+  padding-bottom: 0.15rem;
+  color: #6d765d;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.main-wishes-scroll {
+  max-height: 17rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.45rem 0 0.15rem;
+  scrollbar-color: rgba(81, 97, 63, 0.5) transparent;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+}
+
+.main-wishes-scroll:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 4px;
+}
+
+.main-wishes-scroll::-webkit-scrollbar {
+  width: 0.35rem;
+}
+
+.main-wishes-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.main-wishes-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(81, 97, 63, 0.5);
+}
+
+.main-wish-item {
+  padding: 0.95rem 0.3rem;
+  border-bottom: 1px solid rgba(81, 97, 63, 0.12);
+}
+
+.main-wish-item:last-child {
+  border-bottom: 0;
+}
+
+.main-wish-quote {
+  margin: 0;
+  color: #39422f;
+  font-size: 0.96rem;
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+
+.main-wish-name {
+  margin: 0.45rem 0 0;
+  color: #6d765d;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.main-wishes-empty {
+  margin: 0;
+  padding: 1.45rem 0.5rem 1.25rem;
+  color: #6d765d;
+  font-size: 0.92rem;
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 1.6;
+  text-align: center;
+}
+
 /* The audio stays mounted while the visitor moves through the invitation. */
 .persistent-audio-player {
   position: fixed;
