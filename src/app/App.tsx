@@ -28,37 +28,36 @@ const musicStartAt = 0;
 const musicTimelineOffset = 113;
 const musicTitle = "Lagu Pernikahan Kita";
 const musicArtist = "Tiara Andini & Arsy Widianto";
-const eventDateTime = "2026-08-22T12:00:00+08:00";
+const eventDateTime = "2026-08-30T11:00:00+08:00";
 
 const eventDetails = {
-  title: "Majlis Perkahwinan Nashuha & Shafiq",
-  dateISO: "2026-08-22",
-  dateLabel: "Sabtu, 22 Ogos 2026",
-  startTime: "12:00",
+  title: "Majlis Perkahwinan Shafiq & Nashuha",
+  dateISO: "2026-08-30",
+  dateLabel: "Ahad, 30 Ogos 2026",
+  startTime: "11:00",
   endTime: "16:00",
-  timeLabel: "12 tengah hari - 4 petang",
-  venueName: "Kulim Golf Resort & Country",
-  venueAddress: "Persiaran Kulim Golf, Kulim Hi-Tech Park, 09000 Kulim, Kedah",
+  timeLabel: "11 pagi - 4 petang",
+  venueName: "Kuarters Bomba dan Penyelamat Jengka",
+  venueAddress: "26400 Bandar Jengka, Pahang",
 };
 
 const contacts = [
-  { name: "Sarina Mat Din", relation: "Ibu", phone: "0194778469" },
-  { name: "Jeffri Mat Jaafar", relation: "Bapa", phone: "0135895304" },
-  { name: "Fatin Syazwani Jeffri", relation: "Kakak", phone: "0194013804" },
+  { name: "Shakri", relation: "Bapa", phone: "0199695132" },
+  { name: "Norliza", relation: "Ibu", phone: "0199186612" },
 ];
 
 const giftDetails = {
   title: "Money Gift",
   recipient: "Fatin Nashuha Binti Jeffri",
   bank: "Maklumat akaun akan dikemaskini",
-  note: "Untuk hadiah atau pertanyaan, sila hubungi pihak keluarga melalui WhatsApp.",
+  note: "Untuk hadiah atau pertanyaan, sila hubungi Shakri atau Norliza melalui WhatsApp.",
 };
 
 const fontStyle = `
   .font-playfair { font-family: 'Playfair Display', Georgia, serif; }
   .font-greatvibes { font-family: 'Great Vibes', cursive; }
   .font-montserrat { font-family: 'Montserrat', sans-serif; }
-  html, body { margin: 0; padding: 0; overflow-x: hidden; background: #2f0714; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; background: #2c3323; }
   ::-webkit-scrollbar { width: 0px; }
 `;
 
@@ -148,7 +147,7 @@ function calendarDetails() {
   const start = eventDetails.startTime.replace(":", "") + "00";
   const end = eventDetails.endTime.replace(":", "") + "00";
   const location = `${eventDetails.venueName}, ${eventDetails.venueAddress}`;
-  const description = "Jemputan perkahwinan Fatin Nashuha Binti Jeffri dan Mohamad Shafiq Bin Mohd Shakri.";
+  const description = "Jemputan perkahwinan Mohamad Shafiq Bin Mohd Shakri dan Fatin Nashuha Binti Jeffri.";
   const google = new URL("https://calendar.google.com/calendar/render");
   google.searchParams.set("action", "TEMPLATE");
   google.searchParams.set("text", eventDetails.title);
@@ -169,11 +168,11 @@ function calendarDetails() {
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Nashuha Shafiq Invitation//RSVP Calendar//EN",
+    "PRODID:-//Shafiq Nashuha Invitation//RSVP Calendar//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    "UID:nashuha-shafiq-20260822@jemputan",
+    "UID:shafiq-nashuha-20260830@jemputan",
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z")}`,
     `DTSTART:${formatUtcStamp(eventDetails.startTime)}`,
     `DTEND:${formatUtcStamp(eventDetails.endTime)}`,
@@ -192,7 +191,7 @@ function downloadCalendar() {
   const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = "nashuha-shafiq.ics";
+  anchor.download = "shafiq-nashuha.ics";
   anchor.click();
   URL.revokeObjectURL(url);
 }
@@ -321,7 +320,7 @@ function EntranceScreen({
           backgroundPosition: "center",
         }} />
         <div className="absolute inset-0" style={{
-          background: "linear-gradient(135deg, rgba(78, 13, 30, 0.9) 0%, rgba(47, 3, 18, 0.95) 100%)"
+          background: "linear-gradient(135deg, rgba(62, 73, 48, 0.84) 0%, rgba(31, 38, 27, 0.92) 100%)"
         }} />
       </motion.div>
 
@@ -340,7 +339,7 @@ function EntranceScreen({
           backgroundPosition: "center",
         }} />
         <div className="absolute inset-0" style={{
-          background: "linear-gradient(225deg, rgba(78, 13, 30, 0.9) 0%, rgba(47, 3, 18, 0.95) 100%)"
+          background: "linear-gradient(225deg, rgba(62, 73, 48, 0.84) 0%, rgba(31, 38, 27, 0.92) 100%)"
         }} />
       </motion.div>
 
@@ -374,7 +373,7 @@ function EntranceScreen({
           className="opening-emblem-button relative flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-200/80 focus-visible:ring-offset-4 focus-visible:ring-offset-[#3a0311] disabled:cursor-default"
           animate={opening ? { scale: 0.82, opacity: 0 } : { scale: 1, opacity: 1 }}
           transition={{ duration: opening ? (reduceMotion ? 0.12 : 0.28) : 0 }}
-          aria-label="Open Nashuha and Shafiq wedding invitation"
+          aria-label="Open Shafiq and Nashuha wedding invitation"
         >
           <motion.span
             className="absolute inset-0 flex items-center justify-center"
@@ -386,12 +385,11 @@ function EntranceScreen({
             {/* Rotating glow rings */}
             <div className="emblem-glow-ring" />
             <div className="emblem-glow-ring emblem-glow-ring-outer" />
-            <img
-              src="/shua-opening-emblem.png"
-              alt=""
-              className="opening-emblem-image h-full w-full select-none object-contain relative z-10"
-              draggable={false}
-            />
+            <span className="opening-seal-mark relative z-10 select-none" aria-hidden="true">
+              <span className="font-greatvibes">Shafiq</span>
+              <span className="opening-seal-amp font-playfair">&amp;</span>
+              <span className="font-greatvibes">Nashuha</span>
+            </span>
           </motion.span>
         </motion.button>
 
@@ -490,7 +488,7 @@ export function MukadimahSection() {
         {/* Bismillah with blur-to-sharp */}
         <motion.p
           className="font-playfair text-2xl mb-5 leading-relaxed"
-          style={{ color: "#842944", direction: "rtl" }}
+          style={{ color: "#51613f", direction: "rtl" }}
           initial={{ opacity: 0, y: 15, filter: "blur(8px)" }}
           animate={visible ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -500,7 +498,7 @@ export function MukadimahSection() {
         <OrnamentDivider />
         <motion.p
           className="section-kicker font-montserrat text-xs tracking-widest uppercase font-semibold mt-6 mb-3"
-          style={{ color: "#4a1228" }}
+          style={{ color: "#2f3a28" }}
           initial={{ opacity: 0, y: 10 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -509,7 +507,7 @@ export function MukadimahSection() {
         </motion.p>
         <motion.p
           className="guest-line font-playfair text-xs tracking-wider italic mb-6"
-          style={{ color: "#8d5267" }}
+          style={{ color: "#707b5e" }}
           initial={{ opacity: 0 }}
           animate={visible ? { opacity: 1 } : {}}
           transition={{ duration: 0.6, delay: 0.35 }}
@@ -518,7 +516,7 @@ export function MukadimahSection() {
         </motion.p>
         <motion.p
           className="body-copy font-montserrat text-[13px] leading-7 mb-6"
-          style={{ color: "#3d0e20" }}
+          style={{ color: "#283021" }}
           initial={{ opacity: 0, y: 10 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.45 }}
@@ -533,16 +531,16 @@ export function MukadimahSection() {
           animate={visible ? { opacity: 1, y: 0, scale: 1 } : {}}
           transition={{ duration: 0.7, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-          Fatin Nashuha
+          Mohamad Shafiq
         </motion.p>
         <motion.p
           className="font-montserrat text-[11px] tracking-widest uppercase mb-3"
-          style={{ color: "#8d5267" }}
+          style={{ color: "#707b5e" }}
           initial={{ opacity: 0 }}
           animate={visible ? { opacity: 1 } : {}}
           transition={{ duration: 0.5, delay: 0.65 }}
         >
-          Binti Jeffri
+          Bin Mohd Shakri
         </motion.p>
         <motion.p
           className="font-montserrat text-lg mb-3"
@@ -559,16 +557,16 @@ export function MukadimahSection() {
           animate={visible ? { opacity: 1, y: 0, scale: 1 } : {}}
           transition={{ duration: 0.7, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
-          Mohamad Shafiq
+          Fatin Nashuha
         </motion.p>
         <motion.p
           className="font-montserrat text-[11px] tracking-widest uppercase mb-8"
-          style={{ color: "#8d5267" }}
+          style={{ color: "#707b5e" }}
           initial={{ opacity: 0 }}
           animate={visible ? { opacity: 1 } : {}}
           transition={{ duration: 0.5, delay: 0.95 }}
         >
-          Bin Mohd Shakri
+          Binti Jeffri
         </motion.p>
 
         <motion.p
@@ -582,13 +580,13 @@ export function MukadimahSection() {
         </motion.p>
         <motion.p
           className="parent-names font-playfair text-sm leading-7"
-          style={{ color: "#3d0e20" }}
+          style={{ color: "#283021" }}
           initial={{ opacity: 0, y: 10 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 1.15 }}
         >
-          <strong>Jeffri Bin Mat Jaafar</strong><br />
-          <AestheticAmpersand /> <strong>Sarina Binti Mat Din @ Samsudin</strong>
+          <strong>MOHD SHAKRI BIN NORDIN</strong><br />
+          <AestheticAmpersand /> <strong>NORLIZA BINTI AB RAHMAN</strong>
         </motion.p>
         <div className="mt-8">
           <OrnamentDivider />
@@ -621,7 +619,7 @@ function WalimatulurusSection() {
           animate={visible ? { opacity: 1, letterSpacing: "0em" } : {}}
           transition={{ duration: 0.8, delay: 0.1 }}
         >
-          Jeffri Bin Mat Jaafar
+          MOHD SHAKRI BIN NORDIN
         </motion.p>
         <motion.p
           className="decorative-ampersand font-greatvibes"
@@ -637,7 +635,7 @@ function WalimatulurusSection() {
           animate={visible ? { opacity: 1, letterSpacing: "0em" } : {}}
           transition={{ duration: 0.8, delay: 0.35 }}
         >
-          Sarina Binti Mat Din @ Samsudin
+          NORLIZA BINTI AB RAHMAN
         </motion.p>
 
         {/* Grand title with scale + blur */}
@@ -692,7 +690,7 @@ function WalimatulurusSection() {
           animate={visible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 1.1 }}
         >
-          Fatin Nashuha Binti Jeffri
+          Mohamad Shafiq Bin Mohd Shakri
         </motion.p>
         <motion.p
           className="decorative-ampersand font-greatvibes"
@@ -708,7 +706,7 @@ function WalimatulurusSection() {
           animate={visible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 1.3 }}
         >
-          Mohamad Shafiq Bin Mohd Shakri
+          Fatin Nashuha Binti Jeffri
         </motion.p>
       </div>
     </AnimatedSection>
@@ -734,7 +732,7 @@ function DetailsSection() {
       <div ref={ref}>
         <motion.p
           className="section-kicker font-montserrat text-xs tracking-widest uppercase font-semibold mb-6"
-          style={{ color: "#4a1228" }}
+          style={{ color: "#2f3a28" }}
           initial={{ opacity: 0, y: 10 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
@@ -749,10 +747,10 @@ function DetailsSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             <p className="detail-label font-montserrat text-[10px] tracking-widest uppercase mb-2" style={{ color: "#b8894a" }}>Lokasi</p>
-            <p className="detail-value font-playfair text-lg font-bold mb-1" style={{ color: "#4a1228" }}>
+            <p className="detail-value font-playfair text-lg font-bold mb-1" style={{ color: "#2f3a28" }}>
               <TextWithAmpersands text={eventDetails.venueName} />
             </p>
-            <p className="detail-address font-montserrat text-xs leading-6" style={{ color: "#3d0e20" }}>
+            <p className="detail-address font-montserrat text-xs leading-6" style={{ color: "#283021" }}>
               {eventDetails.venueAddress}
             </p>
           </motion.div>
@@ -765,7 +763,7 @@ function DetailsSection() {
             transition={{ duration: 0.6, delay: 0.25 }}
           >
             <p className="detail-label font-montserrat text-[10px] tracking-widest uppercase mb-2" style={{ color: "#b8894a" }}>Tarikh</p>
-            <p className="detail-value font-playfair text-base font-semibold" style={{ color: "#4a1228" }}>{eventDetails.dateLabel}</p>
+            <p className="detail-value font-playfair text-base font-semibold" style={{ color: "#2f3a28" }}>{eventDetails.dateLabel}</p>
           </motion.div>
 
           <div className="h-px w-32 mx-auto bg-gradient-to-r from-transparent via-amber-500/20 to-transparent" />
@@ -776,7 +774,7 @@ function DetailsSection() {
             transition={{ duration: 0.6, delay: 0.4 }}
           >
             <p className="detail-label font-montserrat text-[10px] tracking-widest uppercase mb-2" style={{ color: "#b8894a" }}>Masa</p>
-            <p className="detail-value font-playfair text-base font-semibold" style={{ color: "#4a1228" }}>{eventDetails.timeLabel}</p>
+            <p className="detail-value font-playfair text-base font-semibold" style={{ color: "#2f3a28" }}>{eventDetails.timeLabel}</p>
           </motion.div>
         </div>
 
@@ -791,7 +789,7 @@ function DetailsSection() {
             target="_blank"
             rel="noopener noreferrer"
             className="action-link inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs tracking-wide transition hover:bg-amber-50 active:scale-95 shadow-sm font-semibold"
-            style={{ borderColor: "rgba(196,157,96,0.3)", color: "#4a1228", background: "rgba(255,255,255,0.7)" }}
+            style={{ borderColor: "rgba(184,137,74,0.28)", color: "#2f3a28", background: "rgba(255,255,255,0.72)" }}
           >
             <MapPin className="w-3.5 h-3.5" />
             Google Maps
@@ -801,7 +799,7 @@ function DetailsSection() {
             target="_blank"
             rel="noopener noreferrer"
             className="action-link inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs tracking-wide transition hover:bg-amber-50 active:scale-95 shadow-sm font-semibold"
-            style={{ borderColor: "rgba(196,157,96,0.3)", color: "#4a1228", background: "rgba(255,255,255,0.7)" }}
+            style={{ borderColor: "rgba(184,137,74,0.28)", color: "#2f3a28", background: "rgba(255,255,255,0.72)" }}
           >
             <Navigation className="w-3.5 h-3.5" />
             Waze
@@ -853,7 +851,7 @@ function CountdownSection() {
       <div ref={ref}>
         <motion.p
           className="section-kicker font-montserrat text-xs tracking-widest uppercase font-semibold mb-2"
-          style={{ color: "#4a1228" }}
+          style={{ color: "#2f3a28" }}
           initial={{ opacity: 0 }}
           animate={visible ? { opacity: 1 } : {}}
           transition={{ duration: 0.6 }}
@@ -862,7 +860,7 @@ function CountdownSection() {
         </motion.p>
         <motion.p
           className="font-greatvibes text-3xl mb-6"
-          style={{ color: "#8d5267" }}
+          style={{ color: "#707b5e" }}
           initial={{ opacity: 0, y: 10 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.1 }}
@@ -880,10 +878,10 @@ function CountdownSection() {
               animate={visible ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.5, delay: 0.2 + idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="countdown-number font-playfair text-2xl font-bold leading-none" style={{ color: "#4a1228" }}>
+              <span className="countdown-number font-playfair text-2xl font-bold leading-none" style={{ color: "#2f3a28" }}>
                 {formatTwoDigits(value)}
               </span>
-              <span className="countdown-label font-montserrat text-[9px] tracking-widest uppercase mt-2 font-semibold" style={{ color: "#8d5267" }}>
+              <span className="countdown-label font-montserrat text-[9px] tracking-widest uppercase mt-2 font-semibold" style={{ color: "#707b5e" }}>
                 {label}
               </span>
             </motion.div>
@@ -909,22 +907,24 @@ function AturCaraSection() {
   }, []);
 
   const events = [
-    { time: "12:00", label: "Ketibaan Tetamu" },
-    { time: "12:30", label: "Ketibaan Pengantin" },
-    { time: "1:00", label: "Makan Beradab" },
-    { time: "2:00", label: "Sesi Bergambar" },
-    { time: "4:00", label: "Majlis Tamat" },
+    { time: "11:00 pagi", label: "Ketibaan tetamu" },
+    { time: "12:15 tengah hari", label: "Ketibaan pengantin / Perarakan masuk" },
+    { time: "12:30 petang", label: "Bacaan doa" },
+    { time: "12:40 petang", label: "Makan beradab" },
+    { time: "1:10 petang", label: "Potong kek" },
+    { time: "1:30 petang", label: "Sesi bergambar / Ramah Mesra" },
+    { time: "4:00 petang", label: "Majlis tamat" },
   ];
 
   return (
     <AnimatedSection className="invitation-section px-6 py-10">
-      <p className="section-kicker font-montserrat text-xs tracking-widest uppercase font-semibold mb-6 text-center" style={{ color: "#4a1228" }}>
+      <p className="section-kicker font-montserrat text-xs tracking-widest uppercase font-semibold mb-6 text-center" style={{ color: "#2f3a28" }}>
         Atur Cara
       </p>
-      <div ref={ref} className="timeline-list space-y-5 relative max-w-xs mx-auto">
+      <div ref={ref} className="timeline-list space-y-5 relative max-w-sm mx-auto">
         {/* Animated timeline line */}
         <div
-          className={`timeline-line absolute left-[4.5rem] top-2 bottom-2 w-px ${visible ? "timeline-line-draw" : ""}`}
+          className={`timeline-line absolute left-[7.25rem] top-2 bottom-2 w-px ${visible ? "timeline-line-draw" : ""}`}
           style={{
             background: "linear-gradient(to bottom, transparent, rgba(196,157,96,0.3), transparent)",
             transformOrigin: "top",
@@ -934,14 +934,14 @@ function AturCaraSection() {
         {events.map(({ time, label }, idx) => (
           <motion.div
             key={time}
-            className="flex items-center gap-4"
+            className="flex items-center gap-3"
             initial={{ opacity: 0, x: -20 }}
             animate={visible ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: idx * 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="timeline-time font-montserrat text-[10px] font-semibold w-16 text-right shrink-0" style={{ color: "#b8894a" }}>{time}</p>
+            <p className="timeline-time font-montserrat text-[9px] font-semibold leading-4 w-24 text-right shrink-0" style={{ color: "#b8894a" }}>{time}</p>
             <div className="w-2 h-2 rounded-full shrink-0 z-10" style={{ background: "#b8894a" }} />
-            <p className="timeline-text font-playfair text-xs font-semibold" style={{ color: "#3d0e20" }}>{label}</p>
+            <p className="timeline-text font-playfair text-[11px] font-semibold leading-5" style={{ color: "#283021" }}>{label}</p>
           </motion.div>
         ))}
       </div>
@@ -1073,17 +1073,17 @@ function HorizontalImageStack() {
 function DoaSection() {
   return (
     <AnimatedSection className="invitation-section px-6 py-10 text-center">
-      <p className="section-kicker font-montserrat text-xs tracking-widest uppercase font-semibold mb-4" style={{ color: "#4a1228" }}>
+      <p className="section-kicker font-montserrat text-xs tracking-widest uppercase font-semibold mb-4" style={{ color: "#2f3a28" }}>
         Doa <AestheticAmpersand /> Harapan
       </p>
       <OrnamentDivider />
-      <p className="doa-copy font-playfair text-xs leading-7 mt-6 italic" style={{ color: "#3d0e20" }}>
+      <p className="doa-copy font-playfair text-xs leading-7 mt-6 italic" style={{ color: "#283021" }}>
         &quot;Ya Allah, berkatilah perkahwinan ini. Jadikanlah ia perkahwinan yang penuh kasih sayang, kebahagiaan dan keberkatan. Semoga pasangan ini dikurniakan keluarga yang sakinah, mawaddah wa rahmah.&quot;
       </p>
       <div className="mt-6">
         <OrnamentDivider />
       </div>
-      <p className="guest-line font-montserrat text-[11px] mt-4 font-semibold" style={{ color: "#8d5267" }}>
+      <p className="guest-line font-montserrat text-[11px] mt-4 font-semibold" style={{ color: "#707b5e" }}>
         Kehadiran Tuan/Puan amat dihargai. Terima Kasih.
       </p>
     </AnimatedSection>
@@ -1124,10 +1124,10 @@ function SheetContent({
     const calendar = calendarDetails();
     return (
       <div className="space-y-4">
-        <div className="flex items-center gap-3 p-3 rounded-xl border border-amber-500/10 bg-[#842944]/5">
-          <Calendar className="w-6 h-6 text-[#842944]" />
+        <div className="flex items-center gap-3 p-3 rounded-xl border border-amber-500/10 bg-[#51613f]/5">
+          <Calendar className="w-6 h-6 text-[#51613f]" />
           <div>
-            <strong className="block text-sm text-[#4a1228] font-bold">{eventDetails.dateLabel}</strong>
+            <strong className="block text-sm text-[#2f3a28] font-bold">{eventDetails.dateLabel}</strong>
             <span className="text-xs text-gray-500">{eventDetails.timeLabel}</span>
           </div>
         </div>
@@ -1136,7 +1136,7 @@ function SheetContent({
             type="button"
             onClick={downloadCalendar}
             className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-semibold bg-white hover:bg-gray-50 active:scale-95 transition"
-            style={{ color: "#4a1228", borderColor: "rgba(196,157,96,0.25)" }}
+            style={{ color: "#2f3a28", borderColor: "rgba(184,137,74,0.25)" }}
           >
             <Calendar className="w-3.5 h-3.5" />
             Muat Turun .ics
@@ -1145,7 +1145,7 @@ function SheetContent({
             href={calendar.google}
             target="_blank"
             rel="noreferrer"
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-semibold bg-[#842944] text-[#fff4d6] hover:brightness-110 active:scale-95 transition"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-semibold bg-[#51613f] text-[#fff4d6] hover:brightness-110 active:scale-95 transition"
           >
             <Calendar className="w-3.5 h-3.5" />
             Google Calendar
@@ -1159,8 +1159,8 @@ function SheetContent({
     const links = mapLinks();
     return (
       <div className="space-y-4">
-        <div className="p-3 rounded-xl border border-amber-500/10 bg-[#842944]/5">
-          <strong className="block text-sm text-[#4a1228] font-bold">
+        <div className="p-3 rounded-xl border border-amber-500/10 bg-[#51613f]/5">
+          <strong className="block text-sm text-[#2f3a28] font-bold">
             <TextWithAmpersands text={eventDetails.venueName} />
           </strong>
           <p className="text-xs text-gray-500 mt-1 leading-5">{eventDetails.venueAddress}</p>
@@ -1171,7 +1171,7 @@ function SheetContent({
             target="_blank"
             rel="noreferrer"
             className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-semibold bg-white hover:bg-gray-50 active:scale-95 transition"
-            style={{ color: "#4a1228", borderColor: "rgba(196,157,96,0.25)" }}
+            style={{ color: "#2f3a28", borderColor: "rgba(184,137,74,0.25)" }}
           >
             <MapPin className="w-3.5 h-3.5" />
             Google Maps
@@ -1180,7 +1180,7 @@ function SheetContent({
             href={links.waze}
             target="_blank"
             rel="noreferrer"
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-semibold bg-[#842944] text-[#fff4d6] hover:brightness-110 active:scale-95 transition"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-semibold bg-[#51613f] text-[#fff4d6] hover:brightness-110 active:scale-95 transition"
           >
             <Navigation className="w-3.5 h-3.5" />
             Waze
@@ -1263,7 +1263,7 @@ function SheetContent({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="col-span-2 py-2.5 rounded-xl text-xs font-semibold bg-[#842944] text-[#fff4d6] disabled:opacity-50 transition active:scale-95"
+            className="col-span-2 py-2.5 rounded-xl text-xs font-semibold bg-[#51613f] text-[#fff4d6] disabled:opacity-50 transition active:scale-95"
           >
             {isSubmitting ? "Menyimpan..." : "Hantar RSVP"}
           </button>
@@ -1301,9 +1301,9 @@ function SheetContent({
     const family = malaysiaPhoneLinks(contacts[0].phone);
     return (
       <div className="space-y-4 text-center">
-        <div className="flex flex-col items-center p-4 rounded-xl border border-amber-500/10 bg-[#842944]/5">
-          <Gift className="w-8 h-8 text-[#842944] mb-2" />
-          <strong className="block text-base text-[#4a1228] font-bold">{giftDetails.title}</strong>
+        <div className="flex flex-col items-center p-4 rounded-xl border border-amber-500/10 bg-[#51613f]/5">
+          <Gift className="w-8 h-8 text-[#51613f] mb-2" />
+          <strong className="block text-base text-[#2f3a28] font-bold">{giftDetails.title}</strong>
           <span className="text-xs text-gray-500 mt-1">{giftDetails.recipient}</span>
         </div>
         <figure className="gift-qr-block">
@@ -1318,14 +1318,14 @@ function SheetContent({
         </figure>
         <div className="p-3 rounded-xl border bg-white shadow-sm text-xs">
           <span className="block text-gray-400 font-semibold mb-1">Bank / DuitNow</span>
-          <strong className="text-sm text-[#4a1228] font-bold">{giftDetails.bank}</strong>
+          <strong className="text-sm text-[#2f3a28] font-bold">{giftDetails.bank}</strong>
           <p className="text-gray-500 mt-2 leading-relaxed">{giftDetails.note}</p>
         </div>
         <a
           href={family.whatsapp}
           target="_blank"
           rel="noreferrer"
-          className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#842944] text-[#fff4d6] hover:brightness-110 active:scale-95 transition"
+          className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#51613f] text-[#fff4d6] hover:brightness-110 active:scale-95 transition"
         >
           <MessageSquare className="w-3.5 h-3.5" />
           Hubungi Keluarga (WhatsApp)
@@ -1342,7 +1342,7 @@ function SheetContent({
           return (
             <div key={c.name} className="flex justify-between items-center p-3 rounded-xl border border-gray-100 bg-white shadow-sm">
               <div>
-                <strong className="block text-sm text-[#4a1228] font-bold">{c.name}</strong>
+                <strong className="block text-sm text-[#2f3a28] font-bold">{c.name}</strong>
                 <span className="text-xs text-gray-400 font-semibold">{c.relation} — {c.phone}</span>
               </div>
               <div className="flex gap-2">
@@ -1351,7 +1351,7 @@ function SheetContent({
                   className="w-8 h-8 rounded-full border flex items-center justify-center bg-white hover:bg-gray-50 transition active:scale-90"
                   aria-label={`Panggil ${c.name}`}
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#842944]" />
+                  <Phone className="w-3.5 h-3.5 text-[#51613f]" />
                 </a>
                 <a
                   href={links.whatsapp}
@@ -1360,7 +1360,7 @@ function SheetContent({
                   className="w-8 h-8 rounded-full border flex items-center justify-center bg-white hover:bg-gray-50 transition active:scale-90"
                   aria-label={`WhatsApp ${c.name}`}
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-[#842944]" />
+                  <MessageSquare className="w-3.5 h-3.5 text-[#51613f]" />
                 </a>
               </div>
             </div>
@@ -1568,7 +1568,7 @@ export default function App() {
                 
                 {/* Horizontal Gallery */}
                 <div className="invitation-section px-6 py-10">
-                  <p className="section-kicker font-montserrat text-xs tracking-widest uppercase font-semibold text-center mb-2" style={{ color: "#4a1228" }}>Galeri</p>
+                  <p className="section-kicker font-montserrat text-xs tracking-widest uppercase font-semibold text-center mb-2" style={{ color: "#2f3a28" }}>Galeri</p>
                   <HorizontalImageStack />
                 </div>
                 <div className="mx-6 h-px bg-gradient-to-r from-transparent via-amber-500/20 to-transparent" />
@@ -1654,8 +1654,8 @@ export default function App() {
                   viewport={{ once: true, amount: 0.5 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                 >
-                  <p className="font-greatvibes text-3xl shimmer-text">Nashuha <AestheticAmpersand /> Shafiq</p>
-                  <p className="font-montserrat text-[10px] tracking-[0.2em] uppercase font-semibold text-gray-500 mt-2">22 Ogos 2026</p>
+                  <p className="font-greatvibes text-3xl shimmer-text">Shafiq <AestheticAmpersand /> Nashuha</p>
+                  <p className="font-montserrat text-[10px] tracking-[0.2em] uppercase font-semibold text-gray-500 mt-2">30 Ogos 2026</p>
                 </motion.div>
               </div>
             </div>
@@ -1683,7 +1683,7 @@ export default function App() {
                     <div className="w-12 h-1 bg-amber-500/20 rounded-full mx-auto mb-4" />
                     <div className="flex justify-between items-center mb-5">
                       <div>
-                        <h2 className="text-xl font-bold font-playfair text-[#4a1228]">
+                        <h2 className="text-xl font-bold font-playfair text-[#2f3a28]">
                           {active === "time" && <>Tarikh <AestheticAmpersand /> Masa</>}
                           {active === "location" && "Lokasi Majlis"}
                           {active === "rsvp" && "Sahkan RSVP"}
@@ -1729,7 +1729,7 @@ export default function App() {
                 onClick={() => openSheet("music")}
                 aria-label={musicState === "playing" ? "Open music player, currently playing" : "Open music player"}
                 title="Music player"
-                className={`music-dock fixed right-4 bottom-20 z-40 w-12 h-12 rounded-full flex items-center justify-center bg-[#842944] text-[#fff4d6] shadow-lg border border-amber-500/20 transition-all hover:scale-105 active:scale-95 ${
+                className={`music-dock fixed right-4 bottom-20 z-40 w-12 h-12 rounded-full flex items-center justify-center bg-[#51613f] text-[#fff4d6] shadow-lg border border-amber-500/20 transition-all hover:scale-105 active:scale-95 ${
                   active === "music" ? "ring-2 ring-[#fff4d6]" : ""
                 }`}
                 style={{
@@ -1748,7 +1748,7 @@ export default function App() {
             <motion.nav
               className="invitation-dock fixed bottom-3 inset-x-4 z-40 mx-auto max-w-md grid grid-cols-5 gap-1.5 p-2 rounded-full shadow-2xl backdrop-blur-xl border"
               style={{
-                background: "rgba(132, 41, 68, 0.95)",
+                background: "rgba(81, 97, 63, 0.95)",
                 borderColor: "rgba(255, 244, 217, 0.2)",
                 color: "#fff4d6"
               }}

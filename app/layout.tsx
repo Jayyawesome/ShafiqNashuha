@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "../src/styles/index.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://nashuha-shafiq.vercel.app"),
-  title: "Nashuha & Shafiq - Jemputan Perkahwinan | 22 Ogos 2026",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://shafiq-nashuha.vercel.app"),
+  title: "Shafiq & Nashuha - Jemputan Perkahwinan | 30 Ogos 2026",
   description:
-    "Anda dijemput ke Majlis Perkahwinan Fatin Nashuha dan Mohamad Shafiq pada 22 Ogos 2026 di Kulim Golf Resort & Country, Kedah.",
+    "Anda dijemput ke Majlis Perkahwinan Mohamad Shafiq dan Fatin Nashuha pada 30 Ogos 2026 di Kuarters Bomba dan Penyelamat Jengka, Pahang.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "Nashuha & Shafiq - Jemputan Perkahwinan",
-    description: "Sabtu, 22 Ogos 2026 - Kulim Golf Resort & Country, Kedah.",
+    title: "Shafiq & Nashuha - Jemputan Perkahwinan",
+    description: "Ahad, 30 Ogos 2026 - Kuarters Bomba dan Penyelamat Jengka, Pahang.",
     type: "website",
     images: [{ url: "/Main Page.png" }],
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#4a0c21",
+  themeColor: "#51613f",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

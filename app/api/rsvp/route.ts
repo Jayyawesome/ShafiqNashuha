@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const storageLocation = "supabase://public.rsvp_submissions";
+const rsvpEventKey = "shafiq-nashuha-male";
+const storageLocation = `supabase://public.rsvp_submissions?event_key=${rsvpEventKey}`;
 const attendanceOptions = new Set(["Hadir", "Tidak Hadir", "Mungkin"]);
 const noStoreHeaders = { "Cache-Control": "no-store" };
 
@@ -82,7 +83,10 @@ async function callSupabaseRpc<T>(functionName: string, parameters: Record<strin
 }
 
 async function listPublicSubmissions(): Promise<Submission[]> {
-  const rows = await callSupabaseRpc<PublicSubmissionRow[]>("list_public_rsvps", { p_limit: 20 });
+  const rows = await callSupabaseRpc<PublicSubmissionRow[]>("list_public_rsvps_for_event", {
+    p_event_key: rsvpEventKey,
+    p_limit: 20,
+  });
   return rows.map((row) => ({
     timestamp: row.created_at,
     name: row.name,
@@ -114,7 +118,8 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
     const input = normalizeSubmissionInput(body);
-    await callSupabaseRpc<null>("submit_rsvp", {
+    await callSupabaseRpc<null>("submit_rsvp_for_event", {
+      p_event_key: rsvpEventKey,
       p_name: input.name,
       p_attendance: input.attendance,
       p_pax: input.pax,
@@ -125,7 +130,7 @@ export async function POST(request: Request) {
     const submission: Submission = {
       timestamp: new Date().toISOString(),
       ...input,
-      source: "Supabase RSVP API",
+      source: `Supabase RSVP API - ${rsvpEventKey}`,
     };
     const submissions = await listPublicSubmissions();
 

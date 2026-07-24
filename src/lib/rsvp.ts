@@ -28,7 +28,7 @@ export const seedWishes: RsvpSubmission[] = [
     attendance: "Hadir",
     pax: 1,
     phone: "",
-    wish: "Tahniah Nashuha dan Shafiq. Selamat pengantin baru.",
+    wish: "Tahniah Shafiq dan Nashuha. Selamat pengantin baru.",
     source: "Preview",
   },
 ];
