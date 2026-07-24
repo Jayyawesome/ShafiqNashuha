@@ -14,6 +14,9 @@ import {
   Play,
   Pause,
   X,
+  Copy,
+  Check,
+  Landmark,
   ChevronLeft,
   ChevronRight
 } from "lucide-react";
@@ -47,10 +50,9 @@ const contacts = [
 ];
 
 const giftDetails = {
-  title: "Money Gift",
-  recipient: "Fatin Nashuha Binti Jeffri",
-  bank: "Maklumat akaun akan dikemaskini",
-  note: "Untuk hadiah atau pertanyaan, sila hubungi Shakri atau Norliza melalui WhatsApp.",
+  recipient: "Mohamad Shafiq Bin Mohd Shakri",
+  bank: "Maybank",
+  accountNumber: "512213355570",
 };
 
 const fontStyle = `
@@ -1120,6 +1122,18 @@ function SheetContent({
   submitRsvp: (event: React.FormEvent<HTMLFormElement>) => void;
   wishes: RsvpSubmission[];
 }) {
+  const [giftAccountCopied, setGiftAccountCopied] = useState(false);
+
+  const copyGiftAccount = async () => {
+    try {
+      await navigator.clipboard.writeText(giftDetails.accountNumber);
+      setGiftAccountCopied(true);
+      window.setTimeout(() => setGiftAccountCopied(false), 1800);
+    } catch {
+      setGiftAccountCopied(false);
+    }
+  };
+
   if (active === "time") {
     const calendar = calendarDetails();
     return (
@@ -1298,38 +1312,42 @@ function SheetContent({
   }
 
   if (active === "gift") {
-    const family = malaysiaPhoneLinks(contacts[0].phone);
     return (
-      <div className="space-y-4 text-center">
-        <div className="flex flex-col items-center p-4 rounded-xl border border-amber-500/10 bg-[#51613f]/5">
-          <Gift className="w-8 h-8 text-[#51613f] mb-2" />
-          <strong className="block text-base text-[#2f3a28] font-bold">{giftDetails.title}</strong>
-          <span className="text-xs text-gray-500 mt-1">{giftDetails.recipient}</span>
+      <div className="gift-bank-card text-center">
+        <div className="gift-bank-brand font-montserrat">
+          <span className="gift-bank-mark" aria-hidden="true">
+            <Landmark />
+          </span>
+          <strong>{giftDetails.bank}</strong>
         </div>
         <figure className="gift-qr-block">
           <img
             src="/gift-duitnow-qr.jpeg"
-            alt="DuitNow QR code for Fatin Nashuha Binti Jeffri"
+            alt={`DuitNow QR code for ${giftDetails.recipient}`}
             className="gift-qr-image"
             loading="lazy"
             decoding="async"
           />
-          <figcaption className="font-montserrat">Scan QR DuitNow</figcaption>
+          <figcaption className="sr-only">Scan QR DuitNow</figcaption>
         </figure>
-        <div className="p-3 rounded-xl border bg-white shadow-sm text-xs">
-          <span className="block text-gray-400 font-semibold mb-1">Bank / DuitNow</span>
-          <strong className="text-sm text-[#2f3a28] font-bold">{giftDetails.bank}</strong>
-          <p className="text-gray-500 mt-2 leading-relaxed">{giftDetails.note}</p>
+        <div className="gift-account-details font-montserrat">
+          <strong>{giftDetails.recipient}</strong>
+          <div className="gift-account-row">
+            <span>{giftDetails.accountNumber}</span>
+            <button
+              type="button"
+              onClick={copyGiftAccount}
+              className="gift-copy-button"
+              aria-label={giftAccountCopied ? "Nombor akaun telah disalin" : "Salin nombor akaun"}
+              title={giftAccountCopied ? "Disalin" : "Salin nombor akaun"}
+            >
+              {giftAccountCopied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+            </button>
+          </div>
+          <span className="gift-copy-status" aria-live="polite">
+            {giftAccountCopied ? "Nombor akaun disalin" : "\u00A0"}
+          </span>
         </div>
-        <a
-          href={family.whatsapp}
-          target="_blank"
-          rel="noreferrer"
-          className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#51613f] text-[#fff4d6] hover:brightness-110 active:scale-95 transition"
-        >
-          <MessageSquare className="w-3.5 h-3.5" />
-          Hubungi Keluarga (WhatsApp)
-        </a>
       </div>
     );
   }
